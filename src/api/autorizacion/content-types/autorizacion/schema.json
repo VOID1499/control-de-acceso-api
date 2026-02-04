@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "autorizacions",
+  "info": {
+    "singularName": "autorizacion",
+    "pluralName": "autorizacions",
+    "displayName": "autorizacion"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "autorizado": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
+    "instalacion": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::instalacion.instalacion",
+      "inversedBy": "autorizacions"
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "autorizacions"
+    }
+  }
+}

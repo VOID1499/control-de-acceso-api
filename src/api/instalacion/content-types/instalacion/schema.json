@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "instalacions",
+  "info": {
+    "singularName": "instalacion",
+    "pluralName": "instalacions",
+    "displayName": "instalacion"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "cover": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "autorizacions": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::autorizacion.autorizacion",
+      "mappedBy": "instalacion"
+    },
+    "controls": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::control.control",
+      "mappedBy": "instalacion"
+    }
+  }
+}

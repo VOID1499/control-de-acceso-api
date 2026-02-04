@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "controls",
+  "info": {
+    "singularName": "control",
+    "pluralName": "controls",
+    "displayName": "control"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "acceso": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "entrada",
+        "salida"
+      ]
+    },
+    "autorizado": {
+      "type": "boolean",
+      "required": true
+    },
+    "fecha": {
+      "type": "datetime",
+      "required": true
+    },
+    "instalacion": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::instalacion.instalacion",
+      "inversedBy": "controls"
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "controls"
+    }
+  }
+}
