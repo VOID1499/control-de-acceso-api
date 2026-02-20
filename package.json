@@ -12,11 +12,14 @@
     "start": "strapi start",
     "strapi": "strapi",
     "upgrade": "npx @strapi/upgrade latest",
-    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+    "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "build:image": "docker build -f Dockerfile.prod -t control-de-acceso-api:latest .",
+    "restart": "docker compose up -d --force-recreate"
   },
   "dependencies": {
     "@strapi/plugin-cloud": "5.33.1",
     "@strapi/plugin-users-permissions": "5.33.1",
+    "@strapi/provider-email-amazon-ses": "^5.36.0",
     "@strapi/strapi": "5.33.1",
     "pg": "8.8.0",
     "react": "^18.0.0",

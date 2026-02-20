@@ -1,0 +1,26 @@
+# Proyecto bajo dominio y subdominio modo produccion
+localhost {
+
+    # PWA estática
+    root * /srv/pwa
+    try_files {path} /index.html
+    file_server
+
+}
+
+
+localhost {  # Subdominio para Strapi
+    encode gzip
+
+    reverse_proxy control-de-acceso-api:1337  # Redirige las solicitudes al servicio y el puerto expuesto 
+
+    log {  # Configuración de logs de acceso y errores
+        output file /var/log/caddy/strapi-access.log {
+            roll_size 100mb
+            roll_keep 5
+            roll_keep_for 720h
+        }
+        format json
+        level INFO
+    }
+}

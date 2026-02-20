@@ -1,0 +1,76 @@
+services:
+
+  caddy:
+    container_name: contenedor-proxy-caddy
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./caddyfile:/etc/caddy/Caddyfile
+      - ./caddy_data:/data        # <<--- certificados persistentes
+      - ./caddy_config:/config    # <<--- configuración persistente
+      - ../pwa/dist/control-pwa:/srv/pwa   # mount del dist de angular 
+    networks:
+      - control-de-acceso-red
+
+
+  control-de-acceso-api:
+    container_name: contenedor-strapi
+    build: .
+    image: control-de-acceso-api:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_CLIENT: ${DATABASE_CLIENT}
+      DATABASE_HOST: control-de-acceso-api-db
+      DATABASE_NAME: ${DATABASE_NAME}
+      DATABASE_USERNAME: ${DATABASE_USERNAME}
+      DATABASE_PORT: ${DATABASE_PORT}
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      NODE_ENV: ${NODE_ENV}
+    volumes:
+      - ./config:/opt/app/config
+      - ./src:/opt/app/src
+      - ./package.json:/opt/package.json
+      - ./package-lock.json:/opt/package-lock.json
+
+      - ./.env:/opt/app/.env
+      - ./public/uploads:/opt/app/public/uploads
+    ports:
+      - '1337:1337'
+    networks:
+      - control-de-acceso-red
+    depends_on:
+      - control-de-acceso-api-db
+      
+  control-de-acceso-api-db:
+    container_name: contenedor-postgres
+    platform: linux/amd64 #for platform error on Apple M1 chips
+    restart: unless-stopped
+    env_file: .env
+    image: postgres:14.5-alpine
+    environment:
+      POSTGRES_USER: ${DATABASE_USERNAME}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+      POSTGRES_DB: ${DATABASE_NAME}
+    volumes:
+      - control-de-acceso-api-data:/var/lib/postgresql/data/ #using a volume
+      #- ./data:/var/lib/postgresql/data/ # if you want to use a bind folder
+
+    ports:
+      - '5432'
+    networks:
+      - control-de-acceso-red
+
+volumes:
+  control-de-acceso-api-data:
+  
+
+networks:
+  control-de-acceso-red:
+    name: control-de-acceso-red
+    driver: bridge
